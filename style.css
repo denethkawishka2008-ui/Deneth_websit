@@ -3,7 +3,7 @@ html {
 }
 
 body {
-    background-color: #0d1117;
+    background-color: #07090f;
     color: #c9d1d9;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
@@ -30,12 +30,12 @@ a, .cyber-project, button, .contact-item {
     align-items: center;
     position: fixed;
     top: 0;
-    background: rgba(13, 17, 23, 0.85);
+    background: rgba(7, 9, 15, 0.85);
     backdrop-filter: blur(10px);
     padding: 15px 30px;
     box-sizing: border-box;
     z-index: 100;
-    border-bottom: 1px solid rgba(48, 54, 61, 0.6);
+    border-bottom: 1px solid rgba(0, 210, 255, 0.2);
 }
 
 .logo {
@@ -57,22 +57,56 @@ a, .cyber-project, button, .contact-item {
 }
 
 .nav-menu a:hover {
-    color: #ff4d4d;
+    color: #00d2ff;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
 }
 
 .nav-menu .contact-btn {
-    background-color: rgba(255, 77, 77, 0.1);
-    border: 1px solid #ff4d4d;
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.1), rgba(255, 0, 85, 0.1));
+    border: 1px solid #00d2ff;
     padding: 6px 15px;
     border-radius: 20px;
 }
 
 .nav-menu .contact-btn:hover {
-    background-color: #ff4d4d;
+    background: linear-gradient(135deg, #00d2ff, #ff0055);
     color: #ffffff;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
 }
 
-/* --- PROFILE SECTION --- */
+
+/* --- BRIGHT & GLOWING RUNNING BORDER & SHADOW EFFECT --- */
+@keyframes runningBorderGlow {
+    0% {
+        box-shadow: 0 0 25px rgba(0, 210, 255, 0.9), 0 0 50px rgba(0, 210, 255, 0.5), inset 0 0 20px rgba(0, 210, 255, 0.7);
+        border: 2px solid #00d2ff;
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 0, 85, 0.9), 0 0 50px rgba(255, 0, 85, 0.5), inset 0 0 20px rgba(255, 0, 85, 0.7);
+        border: 2px solid #ff0055;
+    }
+    100% {
+        box-shadow: 0 0 25px rgba(0, 210, 255, 0.9), 0 0 50px rgba(0, 210, 255, 0.5), inset 0 0 20px rgba(0, 210, 255, 0.7);
+        border: 2px solid #00d2ff;
+    }
+}
+/* --- BRIGHT & GLOWING RUNNING BORDER & SHADOW EFFECT --- */
+@keyframes runningBorderGlow {
+    0% {
+        box-shadow: 0 0 25px rgba(0, 210, 255, 0.9), 0 0 50px rgba(0, 210, 255, 0.5), inset 0 0 20px rgba(0, 210, 255, 0.7);
+        border: 2px solid #00d2ff;
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 0, 85, 0.9), 0 0 50px rgba(255, 0, 85, 0.5), inset 0 0 20px rgba(255, 0, 85, 0.7);
+        border: 2px solid #ff0055;
+    }
+    100% {
+        box-shadow: 0 0 25px rgba(0, 210, 255, 0.9), 0 0 50px rgba(0, 210, 255, 0.5), inset 0 0 20px rgba(0, 210, 255, 0.7);
+        border: 2px solid #00d2ff;
+    }
+}
+
+/* --- PROFILE SECTION WITH CONSTANT RUNNING BLUE-RED NEON SHADOW --- */
 .profile-section {
     display: flex;
     align-items: center;
@@ -82,20 +116,36 @@ a, .cyber-project, button, .contact-item {
     width: 100%;
     margin-bottom: 60px;
     flex-wrap: wrap; 
-    background-color: #161b22;       
-    border: 1px solid #30363d;       
-    border-radius: 12px;              
+    background: rgba(13, 17, 26, 0.5);       
+    border-radius: 16px;              
     padding: 40px;                   
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
     box-sizing: border-box;          
-    transition: all 0.4s ease; 
-}
-@keyframes blink {
-    0% { opacity: 1; }
-    50% { opacity: 0; }
-    100% { opacity: 1; }
+    transition: transform 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    animation: runningBorderGlow 4s linear infinite;
 }
 
+.profile-section:hover {
+    transform: translateY(-5px);       
+}
+
+/* --- CONTACT SECTION WITH RUNNING BLUE-RED NEON SHADOW --- */
+.contact-section {
+    background: rgba(13, 17, 26, 0.5);
+    border-radius: 16px;
+    padding: 40px 20px;
+    max-width: 1050px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 20px auto 60px auto;
+    animation: runningBorderGlow 4s linear infinite;
+}
+
+/* --- ANIMATIONS & EMOJIS (WITHOUT EXTRA COLOR FILTERS) --- */
 .wave-text {
     display: inline-block;
     opacity: 0;
@@ -108,6 +158,9 @@ a, .cyber-project, button, .contact-item {
     animation: fadeInUp 1s ease-out forwards, waveAnimation 2s infinite ease-in-out;
     animation-delay: 0s, 1s;
     transform-origin: 70% 70%;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
 }
 
 @keyframes fadeInUp {
@@ -132,11 +185,8 @@ a, .cyber-project, button, .contact-item {
     100% { opacity: 1; }
 }
 
-.profile-section:hover {
-    transform: translateY(-5px);       
-    border-color: #ff4d4d;       
-    box-shadow: 0 8px 30px rgba(255, 77, 77, 0.15);
-}
+
+
 
 .hero {
     text-align: left;
@@ -151,7 +201,10 @@ a, .cyber-project, button, .contact-item {
 }
 
 .hero h1 span { 
-    color: #ff4d4d;
+    background: linear-gradient(135deg, #00d2ff, #ff0055);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(255, 0, 85, 0.3);
 }
 
 .hero p { 
@@ -178,9 +231,9 @@ a, .cyber-project, button, .contact-item {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(45deg, #ff0000, #ff4d4d, #ff751a, #ff0055); 
+    background: linear-gradient(45deg, #00d2ff, #7928ca, #ff0055); 
     padding: 4px; 
-    box-shadow: 0 0 25px #ff0000, 0 0 50px rgba(255, 0, 0, 0.3);
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.5), 0 0 50px rgba(255, 0, 85, 0.3);
     z-index: 5;
     animation: neonPulse 2s infinite ease-in-out;
 }
@@ -190,8 +243,41 @@ a, .cyber-project, button, .contact-item {
     height: 100%;
     border-radius: 50%;
     overflow: hidden; 
-    background-color: #161b22; 
+    background-color: #0d1117; 
 }
+
+@keyframes electricBorderRun {
+    0% {
+        border-color: #00d2ff;
+        box-shadow: 0 0 20px #00d2ff, inset 0 0 15px #00d2ff, 0 0 40px #00d2ff;
+    }
+    50% {
+        border-color: #ff0055;
+        box-shadow: 0 0 20px #ff0055, inset 0 0 15px #ff0055, 0 0 40px #ff0055;
+    }
+    100% {
+        border-color: #00d2ff;
+        box-shadow: 0 0 20px #00d2ff, inset 0 0 15px #00d2ff, 0 0 40px #00d2ff;
+    }
+}
+
+.deneth-animation {
+    width: 250px;  
+    height: 250px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 4px solid #00d2ff;
+    background: transparent;
+    z-index: 5;
+    animation: electricBorderRun 2s linear infinite;
+}
+
+
+
+
+
 
 .main-profile-img {
     width: 100%;
@@ -203,8 +289,8 @@ a, .cyber-project, button, .contact-item {
     position: absolute;
     width: 35px;
     height: 35px;
-    background-color: #0d1117;
-    border: 2px solid #ff4d4d;
+    background-color: #07090f;
+    border: 2px solid #00d2ff;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -212,7 +298,7 @@ a, .cyber-project, button, .contact-item {
     padding: 5px;
     box-sizing: border-box;
     z-index: 10;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.6);
     opacity: 0;
 }
 
@@ -265,11 +351,11 @@ a, .cyber-project, button, .contact-item {
 }
 
 .card {
-    background-color: #161b22;
-    border: 1px solid #30363d;  
-    border-radius: 12px;        
+    background: rgba(13, 17, 26, 0.5);
+    border: 1px solid rgba(0, 210, 255, 0.2);  
+    border-radius: 16px;        
     padding: 30px;
-    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
     text-align: left;
     width: 100%;            
@@ -279,16 +365,17 @@ a, .cyber-project, button, .contact-item {
 .card:hover {
     transform: translateY(-8px); 
     border-color: #ff0055;       
-    box-shadow: 0px 15px 35px rgba(255, 0, 85, 0.25);
+    box-shadow: 0 12px 40px rgba(255, 0, 85, 0.3), 0 0 20px rgba(0, 210, 255, 0.2);
 }
 
 .card h3 {
     margin-top: 0;
-    color: #ff0055;
+    color: #00d2ff;
     font-size: 1.5rem;
-    border-bottom: 2px solid #30363d;
+    border-bottom: 2px solid rgba(0, 210, 255, 0.2);
     padding-bottom: 12px;
     letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
 }
 
 .card p {
@@ -298,22 +385,22 @@ a, .cyber-project, button, .contact-item {
 }
 
 .cyber-project {
-    border: 1px solid #ff0055 !important;
+    border: 1px solid rgba(0, 210, 255, 0.3) !important;
     border-radius: 8px;
     padding: 18px;
-    background: #0d1117;
+    background: rgba(10, 14, 22, 0.8);
     margin-bottom: 16px;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0px 0px 10px rgba(255, 0, 85, 0.15);
+    box-shadow: 0px 0px 10px rgba(0, 210, 255, 0.15);
     position: relative;
     overflow: hidden;
 }
 
 .cyber-project:hover {
     transform: translateY(-5px) scale(1.02); 
-    box-shadow: 0px 0px 25px rgba(255, 0, 85, 0.75), inset 0px 0px 15px rgba(255, 0, 85, 0.2); 
-    border-color: #ff3377 !important;
-    background: #1f1318; 
+    box-shadow: 0px 0px 25px rgba(255, 0, 85, 0.5), inset 0px 0px 15px rgba(0, 210, 255, 0.2); 
+    border-color: #ff0055 !important;
+    background: linear-gradient(90deg, rgba(22, 13, 20, 0.9), rgba(10, 22, 31, 0.9)); 
 }
 
 .cyber-project::before {
@@ -323,19 +410,19 @@ a, .cyber-project, button, .contact-item {
     left: 0;
     width: 4px;
     height: 100%;
-    background: #ff0055;
+    background: linear-gradient(to bottom, #00d2ff, #ff0055);
     transition: all 0.3s ease;
-    box-shadow: 0px 0px 10px #ff0055;
+    box-shadow: 0px 0px 10px #00d2ff;
 }
 
 .cyber-project:hover::before {
-    background: #ff3377;
+    background: #ff0055;
     width: 6px;
-    box-shadow: 0px 0px 15px #ff3377;
+    box-shadow: 0px 0px 15px #ff0055;
 }
 
 .cyber-title {
-    color: #ff0055 !important;
+    color: #00d2ff !important;
     margin: 0 0 8px 0 !important;
     font-weight: bold;
     font-size: 1.15rem;
@@ -344,8 +431,8 @@ a, .cyber-project, button, .contact-item {
 }
 
 .cyber-project:hover .cyber-title {
-    color: #ff3377 !important;
-    text-shadow: 0px 0px 8px rgba(255, 51, 119, 0.6); 
+    color: #ff0055 !important;
+    text-shadow: 0px 0px 8px rgba(255, 0, 85, 0.6); 
 }
 
 .cyber-desc {
@@ -355,22 +442,44 @@ a, .cyber-project, button, .contact-item {
     line-height: 1.5;
 }
 
-/* --- 📞 NEW CONTACT SECTION STYLES --- */
+
+
+/* --- 📞 CONTACT SECTION WITH RUNNING BLUE-RED NEON SHADOW --- */
 .contact-section {
-    background-color: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 12px;
+    background: rgba(13, 17, 26, 0.5);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 16px;
     padding: 40px 20px;
     max-width: 1050px;
     width: 100%;
     box-sizing: border-box;
     text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
     margin: 20px auto 60px auto;
+    /* Running light shadow animation */
+    animation: runningBorderGlow 4s linear infinite;
+}
+
+@keyframes runningBorderGlow {
+    0% {
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.4), inset 0 0 10px rgba(0, 210, 255, 0.2);
+        border-color: #00d2ff;
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 0, 85, 0.6), inset 0 0 15px rgba(255, 0, 85, 0.3);
+        border-color: #ff0055;
+    }
+    100% {
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.4), inset 0 0 10px rgba(0, 210, 255, 0.2);
+        border-color: #00d2ff;
+    }
 }
 
 .contact-section h3 {
-    color: #ff4d4d;
+    background: linear-gradient(135deg, #00d2ff, #ff0055);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-size: 1.8rem;
     margin-top: 0;
     margin-bottom: 10px;
@@ -398,9 +507,9 @@ a, .cyber-project, button, .contact-item {
     font-size: 1rem;
     font-weight: 500;
     padding: 12px 25px;
-    border: 1px solid #30363d;
+    border: 1px solid rgba(0, 210, 255, 0.2);
     border-radius: 8px;
-    background-color: #0d1117;
+    background: rgba(10, 14, 22, 0.9);
     transition: all 0.3s ease;
 }
 
@@ -411,9 +520,9 @@ a, .cyber-project, button, .contact-item {
 }
 
 .contact-item:hover {
-    border-color: #ff4d4d;
+    border-color: #ff0055;
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(255, 77, 77, 0.15);
+    box-shadow: 0 5px 20px rgba(255, 0, 85, 0.25), 0 0 10px rgba(0, 210, 255, 0.2);
     color: #ffffff;
 }
 
@@ -451,9 +560,9 @@ a, .cyber-project, button, .contact-item {
 }
 
 @keyframes neonPulse {
-    0% { box-shadow: 0px 0px 5px rgba(255, 0, 85, 0.4); border-color: #ff0055; }
-    50% { box-shadow: 0px 0px 25px rgba(255, 0, 85, 0.9); border-color: #ff3377; }
-    100% { box-shadow: 0px 0px 5px rgba(255, 0, 85, 0.4); border-color: #ff0055; }
+    0% { box-shadow: 0px 0px 10px rgba(0, 210, 255, 0.4), 0px 0px 20px rgba(255, 0, 85, 0.2); border-color: #00d2ff; }
+    50% { box-shadow: 0px 0px 25px rgba(255, 0, 85, 0.8), 0px 0px 35px rgba(0, 210, 255, 0.5); border-color: #ff0055; }
+    100% { box-shadow: 0px 0px 10px rgba(0, 210, 255, 0.4), 0px 0px 20px rgba(255, 0, 85, 0.2); border-color: #00d2ff; }
 }
 
 /* ---  BINARY BACKGROUND --- */
@@ -470,8 +579,8 @@ a, .cyber-project, button, .contact-item {
     font-family: 'Courier New', monospace;
     font-size: 18px;
     font-weight: bold;
-    color: #ff0055;
-    text-shadow: 0px 0px 8px rgba(255, 0, 85, 0.6);
+    color: #00d2ff;
+    text-shadow: 0px 0px 8px rgba(0, 210, 255, 0.6);
 }
 
 .binary-column {
@@ -485,15 +594,15 @@ a, .cyber-project, button, .contact-item {
 .binary-column.left { right: 0; animation: rainLeft 15s linear infinite; }
 
 .binary-bg div:nth-child(1) { left: 5%; animation-delay: 0s; }
-.binary-bg div:nth-child(2) { left: 15%; animation-delay: -3s; color: #ff3377; }
+.binary-bg div:nth-child(2) { left: 15%; animation-delay: -3s; color: #ff0055; text-shadow: 0px 0px 8px rgba(255, 0, 85, 0.6); }
 .binary-bg div:nth-child(3) { left: 25%; animation-delay: -7s; opacity: 0.6; }
 .binary-bg div:nth-child(4) { left: 35%; animation-delay: -2s; }
-.binary-bg div:nth-child(5) { left: 45%; animation-delay: -5s; color: #ff3377; }
+.binary-bg div:nth-child(5) { left: 45%; animation-delay: -5s; color: #ff0055; text-shadow: 0px 0px 8px rgba(255, 0, 85, 0.6); }
 .binary-bg div:nth-child(6) { top: 10%; animation-delay: -1s; }
-.binary-bg div:nth-child(7) { top: 30%; animation-delay: -6s; color: #ff3377; }
+.binary-bg div:nth-child(7) { top: 30%; animation-delay: -6s; color: #ff0055; text-shadow: 0px 0px 8px rgba(255, 0, 85, 0.6); }
 .binary-bg div:nth-child(8) { top: 50%; animation-delay: -4s; opacity: 0.7; }
 .binary-bg div:nth-child(9) { top: 70%; animation-delay: -9s; }
-.binary-bg div:nth-child(10) { top: 90%; animation-delay: -2s; color: #ff3377; }
+.binary-bg div:nth-child(10) { top: 90%; animation-delay: -2s; color: #ff0055; text-shadow: 0px 0px 8px rgba(255, 0, 85, 0.6); }
 
 @keyframes rainDown { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
 @keyframes rainUp { 0% { transform: translateY(100%); } 100% { transform: translateY(-100vh); } }
@@ -504,13 +613,13 @@ a, .cyber-project, button, .contact-item {
 .cyber-follower {
     width: 20px;
     height: 20px;
-    border: 2px solid #ff0055;
+    border: 2px solid #00d2ff;
     border-radius: 50%;
     position: fixed;
     transform: translate(-50%, -50%);
     pointer-events: none;
     z-index: 9999;
-    box-shadow: 0px 0px 10px rgba(255, 0, 85, 0.5);
+    box-shadow: 0px 0px 10px rgba(0, 210, 255, 0.5);
     transition: transform 0.1s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
     animation: cursorPulse 2s infinite ease-in-out;
 }
@@ -518,80 +627,19 @@ a, .cyber-project, button, .contact-item {
 .cyber-follower.hovered {
     width: 35px;
     height: 35px;
-    border-color: #ff3377;
+    border-color: #ff0055;
     border-style: dashed;
-    box-shadow: 0px 0px 20px #ff3377;
+    box-shadow: 0px 0px 20px #ff0055;
     animation: cursorRotate 4s linear infinite;
 }
 
 @keyframes cursorPulse {
     0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; box-shadow: 0px 0px 15px #ff0055; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; box-shadow: 0px 0px 15px #00d2ff; }
     100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
 }
 
 @keyframes cursorRotate {
     0% { transform: translate(-50%, -50%) rotate(0deg); }
     100% { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-/* --- PROFILE SECTION (Apple Liquid Glass) --- */
-
-.profile-section {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px; 
-    max-width: 1050px;
-    width: 100%;
-    margin-bottom: 60px;
-    flex-wrap: wrap; 
-    background: rgba(22, 27, 34, 0.4); 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1); 
-    border-radius: 16px;              
-    padding: 40px;                   
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); 
-    box-sizing: border-box;          
-    transition: all 0.4s ease; 
-}
-
-.profile-section:hover {
-    border-color: rgba(255, 77, 77, 0.5);       
-    box-shadow: 0 8px 32px 0 rgba(255, 77, 77, 0.2);
-}
-
-.card {
-    background: rgba(22, 27, 34, 0.4); 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1); 
-    border-radius: 16px;        
-    padding: 30px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-    text-align: left;
-    width: 100%;            
-    box-sizing: border-box;
-}   
-
-.card:hover {
-    border-color: rgba(255, 0, 85, 0.5);       
-    box-shadow: 0 8px 32px 0 rgba(255, 0, 85, 0.3);
-}
-
-.contact-section {
-    background: rgba(22, 27, 34, 0.4); 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1); 
-    border-radius: 16px;
-    padding: 40px 20px;
-    max-width: 1050px;
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    margin: 20px auto 60px auto;
 }
