@@ -69,7 +69,7 @@ if (binaryBg) {
 }
 
 const typedTextSpan = document.querySelector(".typed-text");
-const textToType = "I'm Deneth Kawishka 💻";
+const textToType = "I'm Deneth Kavishka ";
 let charIndex = 0;
 
 function type() {
@@ -191,4 +191,47 @@ document.addEventListener("DOMContentLoaded", () => {
             style.remove();
         }, 600);
     }, 4500);
+
 });
+
+
+
+
+
+const canvas = document.getElementById('bodyCanvas');
+const ctx = canvas.getContext('2d');
+
+const img = new Image();
+img.crossOrigin = "anonymous";
+img.src = 'path/to/your/image.png'; // Oyaage image eke path eka me thanata danna
+
+img.onload = function() {
+    canvas.width = img.width;
+    canvas.height = img.height;
+    ctx.drawImage(img, 0, 0);
+
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const pixels = imgData.data;
+    let outlinePoints = [];
+
+    // Simple edge detection to find the body outline pixels
+    for (let y = 1; y < canvas.height - 1; y++) {
+        for (let x = 1; x < canvas.width - 1; x++) {
+            let index = (y * canvas.width + x) * 4;
+            let alpha = pixels[index + 3];
+
+            if (alpha > 128) { // If it's part of the body
+                // Check neighbors to see if it's an edge
+                let topAlpha = dataPixel(pixels, x, y - 1, canvas.width);
+                let bottomAlpha = dataPixel(pixels, x, y + 1, canvas.width);
+                let leftAlpha = dataPixel(pixels, x - 1, y, canvas.width);
+                let rightAlpha = dataPixel(pixels, x + 1, y, canvas.width);
+
+                if (topAlpha < 128 || bottomAlpha < 128 || leftAlpha < 128 || rightAlpha < 128) {
+                    outlinePoints.push({ x: x, y: y });
+                }
+            }
+        }
+    }
+
+}
